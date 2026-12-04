@@ -1,10 +1,17 @@
-ogre-next-2.3 (2.3.3+osrf1-6) resolute; urgency=medium
+ogre-next-2.3 (2.3.3+osrf1-7) resolute; urgency=medium
 
   * patch: vulkan-xcb-headless-no-monitor.patch. With no monitor
     connected the Vulkan RenderSystem failed to load with "Malformed
     resolution string"; default to windowed mode so it initialises
 
  -- Jose Luis Rivero <jrivero@honurobotics.com>  Mon, 26 Oct 2026 12:13:08 +0100
+
+ogre-next-2.3 (2.3.3+osrf1-6) resolute; urgency=medium
+
+  * patch: Fix GpuProgramParameters compile error with Clang in C++20
+    mode (OGRECave/ogre-next#596)
+
+ -- Carlos Agüero <caguero@honurobotics.com>  Wed, 18 Nov 2026 07:08:09 +0100
 
 ogre-next-2.3 (2.3.3+osrf1-5) resolute; urgency=medium
 
@@ -51,4 +58,3 @@ ogre-next-2.3 (2.3.1-9) resolute; urgency=medium
   * Set debian branch to master_resolute_2.3.1
 
  -- Jose Luis Rivero <jrivero@osrfoundation.org>  Mon, 20 Apr 2026 17:53:57 +0200
-
