@@ -9,3 +9,4 @@ cxx20-constexpr-stlallocator.patch
 stbi-codec-fixes.patch
 cxx20-gpuprogramparams-incomplete-type.patch
 vulkan-xcb-headless-no-monitor.patch
+vulkan-include-glslang-spvoptions.patch
