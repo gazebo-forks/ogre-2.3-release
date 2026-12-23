@@ -1,3 +1,13 @@
+ogre-next-2.3 (2.3.3+osrf1-8) resolute; urgency=medium
+
+  * patch: vulkan-include-glslang-spvoptions.patch. The Vulkan
+    RenderSystem redeclared glslang::SpvOptions with the fields of an
+    old glslang release, so GlslangToSpv() could read past the struct
+    with newer ones; include the glslang header instead.
+    Backport from upstream, thanks to Shuta Ochiai
+
+ -- Jose Luis Rivero <jrivero@honurobotics.com>  Wed, 23 Dec 2026 21:23:46 +0100
+
 ogre-next-2.3 (2.3.3+osrf1-7) resolute; urgency=medium
 
   * patch: vulkan-xcb-headless-no-monitor.patch. With no monitor
