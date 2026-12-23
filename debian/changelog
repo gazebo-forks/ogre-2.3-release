@@ -1,3 +1,13 @@
+ogre-next-2.3 (2.3.1-12) noble; urgency=medium
+
+  * patch: vulkan-include-glslang-spvoptions.patch. The Vulkan
+    RenderSystem redeclared glslang::SpvOptions with fewer fields than
+    the glslang in Noble, so GlslangToSpv() read past the struct and
+    crashed while compiling shaders; include the glslang header instead.
+    Backport from upstream, thanks to Shuta Ochiai
+
+ -- Jose Luis Rivero <jrivero@honurobotics.com>  Wed, 23 Dec 2026 21:23:46 +0100
+
 ogre-next-2.3 (2.3.1-11) noble; urgency=medium
 
   * patch: vulkan-xcb-headless-no-monitor.patch. With no monitor

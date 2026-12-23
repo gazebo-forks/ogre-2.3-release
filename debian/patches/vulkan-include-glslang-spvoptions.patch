@@ -1,0 +1,58 @@
+Description: Vulkan: include glslang's SpvOptions instead of redeclaring it
+ OgreVulkanProgram.cpp declares its own copy of glslang::SpvOptions with the
+ six fields of the glslang version it was written against. Newer glslang
+ releases add fields to SpvOptions, so GlslangToSpv() reads past the end of
+ the smaller struct that Ogre allocates on the stack and runs with undefined
+ options, and the Vulkan RenderSystem crashes. Include glslang's own header so
+ that the struct always matches the library it is built against.
+Origin: upstream, https://github.com/OGRECave/ogre-next/commit/c8495106bf56fb10f0c8b32cd4c98fc05d8a4619
+Bug: https://github.com/gazebosim/gz-sim/issues/3716
+Forwarded: not-needed
+Last-Update: 2026-12-23
+
+--- a/RenderSystems/Vulkan/src/OgreVulkanProgram.cpp
++++ b/RenderSystems/Vulkan/src/OgreVulkanProgram.cpp
+@@ -44,42 +44,8 @@
+ #include "OgreRoot.h"
+ #include "OgreVulkanGlslangHeader.h"
+ 
+-#include "glslang/SPIRV/Logger.h"
+-
+-// Inclusion of SPIRV headers triggers lots of C++11 errors we don't care
+-namespace glslang
+-{
+-    struct SpvOptions
+-    {
+-        SpvOptions() :
+-            generateDebugInfo( false ),
+-            stripDebugInfo( false ),
+-            disableOptimizer( true ),
+-            optimizeSize( false ),
+-            disassemble( false ),
+-            validate( false )
+-        {
+-        }
+-        bool generateDebugInfo;
+-        bool stripDebugInfo;
+-        bool disableOptimizer;
+-        bool optimizeSize;
+-        bool disassemble;
+-        bool validate;
+-    };
++#include "glslang/SPIRV/GlslangToSpv.h"
+ 
+-    void GetSpirvVersion( std::string & );
+-    int GetSpirvGeneratorVersion();
+-    void GlslangToSpv( const glslang::TIntermediate &intermediate, std::vector<unsigned int> &spirv,
+-                       SpvOptions *options = 0 );
+-    void GlslangToSpv( const glslang::TIntermediate &intermediate, std::vector<unsigned int> &spirv,
+-                       spv::SpvBuildLogger *logger, SpvOptions *options = 0 );
+-    void OutputSpvBin( const std::vector<unsigned int> &spirv, const char *baseName );
+-    void OutputSpvHex( const std::vector<unsigned int> &spirv, const char *baseName,
+-                       const char *varName );
+-
+-}  // namespace glslang
+-
+ namespace Ogre
+ {
+     struct FreeModuleOnDestructor
